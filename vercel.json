@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [{ "source": "/:page([a-z0-9-]+)", "destination": "/:page.html" }]
+}
