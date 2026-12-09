@@ -1,0 +1,207 @@
+<!doctype html>
+<!--
+  THE MEAT COMPANY /reservation  (drop-in page)
+
+  HOW TO USE (for the web developer)
+  1. Save this file as  reservation.html  in the site root, next to friedrichstrasse.html.
+  2. Make /reservation resolve to it (most static hosts do this automatically; otherwise add a
+     rewrite /reservation -> /reservation.html).
+  3. Match the look: change the CSS variables in :root below (colors) and, if you like, link the
+     site's own stylesheet/fonts. The page makes NO external requests (no CDN, no fonts, no tracking).
+  4. The WhatsApp number is NOT in this file. The button and the QR codes point to a TischFix redirect
+     link, so a number change never requires an edit here. Do not replace the link with a wa.me link.
+  5. Language: the page reads ?lang=de|en|tr|ar|ru like the rest of the site. If the site already stores
+     the visitor's language elsewhere, replace the "lang" lookup in the script with that.
+  6. Link to /reservation from the header, the hero and the "Besuch" section.
+-->
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
+<title>Tisch reservieren · The Meat Company Berlin</title>
+<meta name="description" content="Tisch reservieren bei The Meat Company in Berlin-Mitte: einfach per WhatsApp, per Text oder Sprachnachricht.">
+<link rel="canonical" href="https://themeatcompany.berlin/reservation">
+<style>
+  :root{
+    --bg:#0b0a09;        /* page background (matches site theme-color) */
+    --fg:#f4efe8;        /* main text */
+    --muted:#a9a196;     /* secondary text */
+    --accent:#c9a24d;    /* button / highlights: adjust to the site accent */
+    --accent-fg:#0b0a09; /* text on accent */
+    --card:#15130f;
+    --line:#2a2620;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px 40px}
+  .logo{display:inline-block;margin-bottom:28px}
+  .logo img{height:36px;width:auto;display:block}
+  h1{font-size:clamp(30px,8vw,42px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+  .lead{color:var(--muted);font-size:17px;margin:0 0 26px}
+  .btn{display:block;text-align:center;text-decoration:none;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:18px;padding:18px 22px;border-radius:14px}
+  .btn:hover,.btn:focus-visible{filter:brightness(1.08)}
+  .btn:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+  .note{color:var(--muted);font-size:14px;text-align:center;margin:12px 0 0}
+  .steps{list-style:none;counter-reset:s;margin:30px 0 0;padding:0}
+  .steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+  .steps li:last-child{border-bottom:1px solid var(--line)}
+  .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+  .qr{display:none;margin-top:30px;text-align:center}
+  .qr .box{display:inline-block;background:#fff;padding:10px;border-radius:12px}
+  .qr svg{display:block;width:200px;height:200px}
+  .qr p{color:var(--muted);font-size:14px;margin:12px 0 0}
+  @media (hover:hover) and (pointer:fine){.qr{display:block}}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0}
+  .langs a{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+  .langs a[aria-current="true"]{color:var(--fg);border-color:var(--accent)}
+  footer{margin-top:30px;color:var(--muted);font-size:13px}
+  footer a{color:var(--muted)}
+  footer .sep{margin:0 6px}
+  [dir="rtl"] .steps li{flex-direction:row-reverse;text-align:right}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="logo" href="/"><img src="/assets/img/wordmark.webp" alt="The Meat Company"></a>
+
+  <h1 id="t-title">Tisch reservieren</h1>
+  <p class="lead" id="t-lead">Schreib uns einfach auf WhatsApp. Unser Assistent nimmt deine Reservierung in Sekunden auf, per Text oder Sprachnachricht.</p>
+
+  <a class="btn" id="cta" href="https://tischfix-whatsapp-reservation-production.up.railway.app/r/meat-company?lang=de" rel="noopener">Per WhatsApp reservieren</a>
+  <p class="note" id="t-note">Der Assistent antwortet in deiner Sprache.</p>
+
+  <ol class="steps">
+    <li id="t-s1">Sende Datum, Uhrzeit und Personenzahl.</li>
+    <li id="t-s2">Erhalte die Bestätigung direkt im Chat.</li>
+    <li id="t-s3">Bekomme vor deinem Besuch eine Erinnerung.</li>
+  </ol>
+
+  <section class="qr" id="qr-box" aria-hidden="false">
+    <div class="box" id="qr"></div>
+    <p id="t-qr">Am Computer? Scanne den QR-Code mit deinem Handy.</p>
+  </section>
+
+  <nav class="langs" id="langs" aria-label="Language">
+    <a href="?lang=de" data-l="de">DE</a>
+    <a href="?lang=en" data-l="en">EN</a>
+    <a href="?lang=tr" data-l="tr">TR</a>
+    <a href="?lang=ar" data-l="ar">AR</a>
+    <a href="?lang=ru" data-l="ru">RU</a>
+  </nav>
+
+  <footer>
+    Friedrichstraße 63 · 10117 Berlin-Mitte
+    <div style="margin-top:8px">
+      <a id="f-imprint" href="/impressum.html">Impressum</a><span class="sep">·</span><a id="f-privacy" href="/datenschutz.html">Datenschutz</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  // The WhatsApp number is NOT stored on this page. The link below is a redirect run by TischFix,
+  // so the number can be changed on our side without touching this file or the QR codes.
+  var LINK = "https://tischfix-whatsapp-reservation-production.up.railway.app/r/meat-company";
+  var T = {
+  "de": {
+    "title": "Tisch reservieren",
+    "lead": "Schreib uns einfach auf WhatsApp. Unser Assistent nimmt deine Reservierung in Sekunden auf, per Text oder Sprachnachricht.",
+    "btn": "Per WhatsApp reservieren",
+    "s1": "Sende Datum, Uhrzeit und Personenzahl.",
+    "s2": "Erhalte die Bestätigung direkt im Chat.",
+    "s3": "Bekomme vor deinem Besuch eine Erinnerung.",
+    "qr": "Am Computer? Scanne den QR-Code mit deinem Handy.",
+    "note": "Der Assistent antwortet in deiner Sprache.",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum"
+  },
+  "en": {
+    "title": "Reserve a table",
+    "lead": "Just message us on WhatsApp. Our assistant takes your reservation in seconds, by text or voice message.",
+    "btn": "Reserve via WhatsApp",
+    "s1": "Send the date, time and number of guests.",
+    "s2": "Get your confirmation right in the chat.",
+    "s3": "Receive a reminder before your visit.",
+    "qr": "On a computer? Scan the QR code with your phone.",
+    "note": "The assistant replies in your language.",
+    "privacy": "Privacy policy",
+    "imprint": "Legal notice"
+  },
+  "tr": {
+    "title": "Masa rezervasyonu",
+    "lead": "Bize WhatsApp’tan yazmanız yeterli. Asistanımız rezervasyonunuzu saniyeler içinde alır, yazıyla ya da sesli mesajla.",
+    "btn": "WhatsApp ile rezervasyon yap",
+    "s1": "Tarih, saat ve kişi sayısını gönderin.",
+    "s2": "Onayı doğrudan sohbette alın.",
+    "s3": "Ziyaretinizden önce hatırlatma alın.",
+    "qr": "Bilgisayarda mısınız? QR kodu telefonunuzla okutun.",
+    "note": "Asistan sizin dilinizde yanıt verir.",
+    "privacy": "Gizlilik politikası",
+    "imprint": "Künye (Impressum)"
+  },
+  "ar": {
+    "title": "احجز طاولة",
+    "lead": "راسلنا على واتساب فقط. مساعدنا يسجّل حجزك في ثوانٍ، برسالة نصية أو رسالة صوتية.",
+    "btn": "احجز عبر واتساب",
+    "s1": "أرسل التاريخ والوقت وعدد الأشخاص.",
+    "s2": "احصل على التأكيد مباشرة في المحادثة.",
+    "s3": "ستصلك رسالة تذكير قبل زيارتك.",
+    "qr": "على الكمبيوتر؟ امسح رمز QR بهاتفك.",
+    "note": "يردّ المساعد بلغتك.",
+    "privacy": "سياسة الخصوصية",
+    "imprint": "البيانات القانونية (Impressum)"
+  },
+  "ru": {
+    "title": "Забронировать столик",
+    "lead": "Просто напишите нам в WhatsApp. Наш ассистент оформит бронь за несколько секунд, текстом или голосовым сообщением.",
+    "btn": "Забронировать в WhatsApp",
+    "s1": "Отправьте дату, время и количество гостей.",
+    "s2": "Получите подтверждение прямо в чате.",
+    "s3": "Получите напоминание перед визитом.",
+    "qr": "За компьютером? Отсканируйте QR-код телефоном.",
+    "note": "Ассистент отвечает на вашем языке.",
+    "privacy": "Политика конфиденциальности",
+    "imprint": "Выходные данные (Impressum)"
+  }
+};
+  var QR = {"de": "<svg viewBox=\"0 0 47 47\" class=\"segno\"><path fill=\"#fff\" d=\"M0 0h47v47h-47z\"/><path class=\"qrline\" stroke=\"#000\" d=\"M3 3.5h7m1 0h1m1 0h3m1 0h1m1 0h2m5 0h1m2 0h3m5 0h7m-41 1h1m5 0h1m2 0h4m1 0h1m2 0h1m1 0h2m7 0h1m1 0h3m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m2 0h5m5 0h3m3 0h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m1 0h7m2 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m2 0h3m1 0h4m5 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h4m6 0h2m4 0h1m6 0h1m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m2 0h2m4 0h1m2 0h5m3 0h2m-30 1h1m3 0h1m1 0h3m1 0h5m2 0h1m1 0h1m1 0h2m1 0h1m4 0h1m3 0h5m2 0h1m-39 1h3m3 0h4m2 0h3m4 0h1m1 0h1m2 0h5m2 0h5m2 0h1m-41 1h1m1 0h1m2 0h2m2 0h1m1 0h4m1 0h2m2 0h9m1 0h1m1 0h1m1 0h1m5 0h1m-41 1h4m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m3 0h1m2 0h1m1 0h10m1 0h1m2 0h1m-36 1h2m1 0h3m3 0h1m2 0h3m1 0h2m1 0h1m2 0h3m2 0h2m1 0h1m-36 1h1m2 0h1m4 0h4m2 0h2m1 0h5m3 0h2m3 0h2m2 0h3m1 0h1m1 0h1m-41 1h1m3 0h3m2 0h2m1 0h2m1 0h3m2 0h1m5 0h2m1 0h1m1 0h1m1 0h5m2 0h1m-39 1h1m5 0h2m1 0h1m2 0h1m2 0h2m2 0h1m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m-40 1h1m3 0h4m2 0h2m3 0h9m4 0h2m4 0h1m-35 1h1m2 0h2m1 0h3m4 0h1m1 0h1m4 0h1m1 0h1m1 0h6m2 0h5m2 0h1m-40 1h2m3 0h1m2 0h3m4 0h2m2 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m-38 1h2m3 0h2m6 0h3m3 0h3m1 0h1m6 0h1m1 0h1m1 0h1m1 0h1m-34 1h2m4 0h2m2 0h1m1 0h2m2 0h2m1 0h4m2 0h3m3 0h1m-37 1h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m8 0h1m3 0h4m3 0h3m3 0h1m-41 1h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h2m1 0h1m3 0h4m2 0h3m3 0h1m4 0h1m1 0h1m-41 1h2m2 0h2m3 0h3m2 0h2m1 0h1m1 0h3m4 0h5m1 0h1m1 0h1m1 0h2m1 0h1m-38 1h2m2 0h5m1 0h1m4 0h2m1 0h3m6 0h1m1 0h2m4 0h1m1 0h1m-39 1h5m4 0h1m1 0h2m3 0h2m2 0h3m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m1 0h1m-40 1h2m3 0h3m3 0h5m1 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-40 1h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h2m1 0h1m2 0h1m1 0h2m-39 1h2m1 0h4m2 0h2m4 0h1m1 0h5m5 0h2m1 0h1m2 0h1m3 0h2m-41 1h2m5 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m2 0h5m2 0h4m1 0h1m-39 1h1m1 0h1m1 0h2m5 0h2m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m3 0h2m1 0h1m-36 1h1m1 0h1m2 0h3m3 0h6m1 0h1m2 0h1m2 0h2m2 0h1m3 0h1m1 0h1m-40 1h2m2 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h7m-30 1h1m2 0h1m1 0h2m2 0h2m3 0h3m2 0h1m3 0h2m3 0h1m2 0h2m-41 1h7m1 0h2m2 0h4m2 0h1m2 0h3m1 0h5m1 0h2m1 0h1m1 0h1m3 0h1m-41 1h1m5 0h1m2 0h1m1 0h3m2 0h1m4 0h1m1 0h3m2 0h5m3 0h2m2 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m3 0h2m3 0h2m2 0h1m1 0h7m2 0h2m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2m2 0h3m2 0h1m3 0h1m2 0h2m-40 1h1m1 0h3m1 0h1m2 0h2m4 0h1m2 0h1m2 0h1m1 0h2m2 0h1m3 0h3m3 0h2m1 0h1m-41 1h1m5 0h1m5 0h2m2 0h9m2 0h1m1 0h7m3 0h2m-41 1h7m1 0h2m4 0h5m2 0h2m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h1\"/></svg>", "en": "<svg viewBox=\"0 0 47 47\" class=\"segno\"><path fill=\"#fff\" d=\"M0 0h47v47h-47z\"/><path class=\"qrline\" stroke=\"#000\" d=\"M3 3.5h7m3 0h3m2 0h3m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h7m-41 1h1m5 0h1m2 0h7m1 0h1m3 0h1m3 0h4m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h10m1 0h2m5 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h4m3 0h2m2 0h3m2 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m2 0h3m1 0h2m4 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h2m2 0h4m4 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h1m5 0h1m1 0h1m1 0h2m8 0h1m-31 1h1m1 0h5m2 0h4m2 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h2m1 0h5m-38 1h1m2 0h1m2 0h1m2 0h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h1m2 0h5m1 0h3m1 0h3m-40 1h2m1 0h1m1 0h1m2 0h2m2 0h2m3 0h1m1 0h2m3 0h3m1 0h1m2 0h1m2 0h2m-36 1h5m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h3m2 0h2m3 0h2m3 0h2m-37 1h7m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m3 0h1m1 0h3m-40 1h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h4m8 0h1m2 0h1m1 0h6m1 0h2m-35 1h1m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h2m1 0h1m3 0h1m-38 1h1m1 0h1m1 0h2m2 0h3m3 0h1m6 0h3m2 0h2m2 0h3m1 0h1m1 0h2m-36 1h2m1 0h2m2 0h1m2 0h7m3 0h6m1 0h5m1 0h1m1 0h3m-38 1h4m9 0h2m2 0h2m2 0h1m4 0h5m1 0h3m1 0h3m-41 1h3m1 0h3m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m4 0h3m2 0h1m3 0h2m-38 1h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m11 0h1m1 0h3m2 0h2m1 0h2m1 0h2m-40 1h2m3 0h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h4m4 0h1m9 0h2m-38 1h1m2 0h1m2 0h2m2 0h2m1 0h1m3 0h3m1 0h1m1 0h2m1 0h13m-39 1h2m1 0h3m6 0h3m1 0h1m2 0h1m5 0h1m2 0h1m2 0h4m1 0h1m-38 1h3m3 0h3m2 0h1m1 0h3m1 0h7m1 0h2m4 0h1m2 0h1m1 0h1m1 0h2m-40 1h2m3 0h2m2 0h1m1 0h4m1 0h3m2 0h1m2 0h3m1 0h1m3 0h1m4 0h1m-39 1h1m3 0h2m1 0h4m1 0h1m1 0h2m1 0h4m1 0h2m2 0h1m1 0h2m1 0h1m1 0h5m1 0h2m-41 1h1m1 0h1m2 0h4m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m3 0h4m2 0h1m1 0h2m-35 1h1m1 0h2m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m7 0h8m1 0h1m-40 1h2m2 0h1m1 0h1m2 0h1m1 0h5m1 0h1m4 0h2m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m-41 1h1m1 0h2m1 0h1m2 0h2m3 0h1m1 0h3m2 0h1m3 0h1m1 0h5m2 0h1m1 0h2m2 0h2m-41 1h1m1 0h1m2 0h3m2 0h8m1 0h1m1 0h2m6 0h1m3 0h6m-39 1h1m3 0h1m2 0h1m3 0h1m4 0h1m2 0h4m1 0h1m1 0h1m1 0h1m4 0h5m1 0h2m-41 1h1m1 0h3m1 0h2m4 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m2 0h5m1 0h2m-32 1h1m2 0h1m3 0h1m1 0h10m5 0h1m3 0h3m1 0h1m-41 1h7m3 0h2m3 0h3m3 0h1m2 0h4m2 0h3m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h2m4 0h1m2 0h2m2 0h2m2 0h1m5 0h2m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m6 0h1m2 0h1m1 0h3m1 0h1m1 0h7m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h4m1 0h2m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m-38 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h3m3 0h2m4 0h12m-39 1h1m5 0h1m3 0h2m1 0h1m5 0h3m5 0h2m2 0h3m2 0h1m2 0h1m-40 1h7m1 0h1m4 0h1m2 0h5m1 0h1m1 0h2m3 0h1m1 0h1m3 0h4\"/></svg>", "tr": "<svg viewBox=\"0 0 47 47\" class=\"segno\"><path fill=\"#fff\" d=\"M0 0h47v47h-47z\"/><path class=\"qrline\" stroke=\"#000\" d=\"M3 3.5h7m2 0h4m2 0h3m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h7m-41 1h1m5 0h1m3 0h6m1 0h1m3 0h1m3 0h4m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h10m1 0h2m5 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h2m2 0h3m2 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h3m1 0h2m4 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h2m2 0h4m4 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h1m5 0h1m1 0h1m1 0h2m8 0h1m-31 1h1m1 0h5m2 0h4m2 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h2m1 0h5m-39 1h2m5 0h1m2 0h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h1m2 0h5m1 0h3m1 0h3m-40 1h2m1 0h3m2 0h2m2 0h2m3 0h1m1 0h2m3 0h3m1 0h1m2 0h1m2 0h2m-37 1h6m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h3m2 0h2m3 0h3m2 0h2m-38 1h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m3 0h1m1 0h3m-40 1h3m4 0h1m2 0h1m1 0h2m2 0h3m8 0h1m2 0h1m1 0h1m1 0h4m1 0h2m-35 1h1m2 0h1m2 0h2m4 0h1m1 0h1m1 0h3m1 0h3m1 0h2m1 0h1m3 0h1m-38 1h1m1 0h1m1 0h2m2 0h4m2 0h3m4 0h3m2 0h2m2 0h3m1 0h1m1 0h2m-36 1h2m1 0h2m2 0h1m1 0h4m1 0h3m3 0h6m1 0h5m1 0h1m1 0h3m-38 1h4m7 0h1m1 0h2m2 0h2m2 0h1m4 0h5m1 0h3m1 0h3m-41 1h3m1 0h3m2 0h1m2 0h1m5 0h1m1 0h1m1 0h1m4 0h3m2 0h1m3 0h2m-38 1h1m2 0h1m1 0h1m2 0h2m1 0h3m12 0h1m1 0h3m2 0h2m1 0h2m1 0h2m-40 1h2m3 0h1m5 0h1m1 0h3m1 0h1m1 0h4m4 0h1m6 0h1m2 0h2m-37 1h1m1 0h1m3 0h2m1 0h2m1 0h1m3 0h3m1 0h1m1 0h2m1 0h13m-39 1h1m2 0h2m1 0h1m5 0h3m1 0h1m2 0h1m5 0h1m2 0h1m2 0h4m1 0h1m-38 1h2m5 0h2m2 0h1m1 0h3m1 0h7m1 0h2m4 0h1m2 0h1m1 0h1m1 0h2m-40 1h1m4 0h2m2 0h1m1 0h4m1 0h3m2 0h1m2 0h3m1 0h1m3 0h1m4 0h1m-39 1h1m3 0h2m1 0h4m1 0h1m1 0h2m1 0h4m1 0h2m2 0h1m1 0h2m1 0h1m1 0h5m1 0h2m-41 1h3m1 0h1m1 0h3m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m3 0h4m2 0h2m1 0h1m-33 1h2m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m7 0h8m1 0h1m-35 1h2m2 0h1m1 0h1m1 0h5m4 0h2m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m-41 1h1m1 0h2m1 0h1m2 0h2m2 0h2m1 0h1m1 0h1m2 0h1m3 0h1m1 0h5m2 0h1m1 0h2m2 0h2m-41 1h1m1 0h1m2 0h3m2 0h2m1 0h5m1 0h1m1 0h2m6 0h1m3 0h6m-39 1h1m3 0h1m2 0h1m3 0h1m7 0h4m1 0h1m1 0h1m1 0h1m4 0h5m1 0h2m-41 1h1m1 0h3m1 0h2m3 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m2 0h5m1 0h2m-32 1h2m1 0h1m3 0h1m1 0h10m5 0h1m3 0h3m1 0h1m-41 1h7m2 0h3m3 0h3m3 0h1m2 0h4m2 0h3m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h1m4 0h2m2 0h2m2 0h2m2 0h1m5 0h2m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h2m1 0h2m8 0h1m2 0h1m1 0h3m1 0h1m1 0h7m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m-38 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h3m3 0h2m4 0h12m-39 1h1m5 0h1m3 0h2m1 0h1m5 0h3m5 0h2m2 0h3m2 0h1m2 0h1m-40 1h7m1 0h1m4 0h1m2 0h5m1 0h1m1 0h2m3 0h1m1 0h1m3 0h4\"/></svg>", "ar": "<svg viewBox=\"0 0 47 47\" class=\"segno\"><path fill=\"#fff\" d=\"M0 0h47v47h-47z\"/><path class=\"qrline\" stroke=\"#000\" d=\"M3 3.5h7m1 0h1m1 0h3m1 0h1m1 0h2m5 0h1m2 0h3m5 0h7m-41 1h1m5 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2m7 0h1m1 0h3m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m3 0h3m1 0h1m4 0h3m3 0h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2m1 0h7m2 0h1m1 0h2m4 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m2 0h3m1 0h4m5 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h4m6 0h2m4 0h1m6 0h1m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m2 0h2m4 0h1m2 0h5m3 0h2m-30 1h1m3 0h1m1 0h3m1 0h5m2 0h1m1 0h1m1 0h2m1 0h1m4 0h1m3 0h5m2 0h1m-41 1h1m1 0h2m4 0h4m2 0h3m4 0h1m1 0h1m2 0h5m2 0h5m2 0h1m-41 1h1m1 0h1m2 0h2m2 0h1m1 0h4m1 0h2m2 0h9m1 0h1m1 0h3m5 0h1m-41 1h4m3 0h2m1 0h1m1 0h2m1 0h3m3 0h1m2 0h1m1 0h7m1 0h2m1 0h1m2 0h1m-41 1h2m2 0h3m1 0h3m3 0h1m1 0h4m1 0h2m1 0h1m2 0h3m2 0h2m1 0h1m-36 1h2m1 0h1m4 0h3m3 0h1m1 0h6m3 0h2m3 0h2m1 0h4m1 0h1m1 0h1m-41 1h1m3 0h3m2 0h3m1 0h1m1 0h3m2 0h1m5 0h2m1 0h1m1 0h1m1 0h5m2 0h1m-39 1h1m5 0h2m1 0h1m2 0h5m2 0h1m2 0h1m1 0h4m1 0h2m2 0h1m1 0h1m2 0h1m-40 1h1m3 0h4m3 0h1m3 0h9m4 0h2m4 0h1m-35 1h1m2 0h2m1 0h2m4 0h2m1 0h1m4 0h1m1 0h1m1 0h6m2 0h5m2 0h1m-40 1h2m3 0h1m2 0h3m4 0h2m2 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m-38 1h2m3 0h1m1 0h1m5 0h3m3 0h3m1 0h1m6 0h1m1 0h1m1 0h1m1 0h1m-34 1h5m1 0h2m2 0h1m1 0h2m2 0h2m1 0h4m2 0h3m3 0h1m-37 1h3m1 0h1m1 0h2m3 0h1m1 0h1m8 0h1m3 0h4m3 0h3m3 0h1m-41 1h1m1 0h1m1 0h1m1 0h2m2 0h3m1 0h2m1 0h1m3 0h4m2 0h3m3 0h1m4 0h1m1 0h1m-41 1h3m1 0h2m2 0h4m2 0h2m1 0h1m1 0h3m4 0h5m1 0h1m1 0h1m1 0h2m1 0h1m-38 1h2m2 0h1m1 0h3m1 0h1m4 0h2m1 0h3m6 0h1m1 0h2m4 0h1m1 0h1m-40 1h6m4 0h1m1 0h2m3 0h2m2 0h3m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m1 0h1m-40 1h2m1 0h1m1 0h3m3 0h5m1 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m3 0h1m-41 1h1m2 0h1m5 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h3m3 0h1m1 0h2m-41 1h1m1 0h2m2 0h3m2 0h1m4 0h2m1 0h5m5 0h2m1 0h1m2 0h1m3 0h2m-41 1h1m4 0h1m1 0h1m6 0h1m1 0h2m1 0h1m1 0h1m2 0h2m2 0h5m2 0h4m1 0h1m-39 1h1m1 0h1m1 0h2m5 0h3m2 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m3 0h2m1 0h1m-36 1h1m1 0h1m2 0h3m2 0h7m1 0h1m2 0h1m2 0h2m2 0h1m3 0h1m1 0h1m-40 1h2m2 0h1m1 0h1m1 0h2m2 0h2m3 0h1m2 0h3m1 0h1m2 0h1m1 0h1m1 0h7m-30 1h2m1 0h1m2 0h1m2 0h2m3 0h3m2 0h1m3 0h2m3 0h1m2 0h2m-41 1h7m1 0h1m1 0h1m1 0h4m2 0h1m2 0h3m1 0h5m1 0h2m1 0h1m1 0h1m3 0h1m-41 1h1m5 0h1m3 0h3m1 0h1m1 0h1m4 0h1m1 0h3m2 0h5m3 0h2m2 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m3 0h2m3 0h2m2 0h1m1 0h7m2 0h2m-41 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2m2 0h3m2 0h1m3 0h1m2 0h2m-40 1h1m1 0h3m1 0h1m2 0h2m4 0h1m2 0h1m2 0h1m1 0h2m2 0h1m3 0h3m3 0h2m1 0h1m-41 1h1m5 0h1m5 0h2m2 0h9m2 0h1m1 0h7m3 0h2m-41 1h7m1 0h2m4 0h5m2 0h2m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h1\"/></svg>", "ru": "<svg viewBox=\"0 0 47 47\" class=\"segno\"><path fill=\"#fff\" d=\"M0 0h47v47h-47z\"/><path class=\"qrline\" stroke=\"#000\" d=\"M3 3.5h7m3 0h4m1 0h3m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h7m-41 1h1m5 0h1m2 0h4m2 0h1m1 0h1m3 0h1m3 0h4m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m7 0h10m1 0h2m5 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h4m3 0h2m2 0h3m2 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m2 0h3m1 0h2m4 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h2m2 0h4m4 0h1m1 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m1 0h1m5 0h1m1 0h1m1 0h2m8 0h1m-31 1h1m1 0h5m2 0h4m2 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h2m1 0h5m-38 1h1m2 0h1m2 0h1m2 0h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h1m2 0h5m1 0h3m1 0h3m-40 1h2m2 0h2m2 0h2m2 0h2m3 0h1m1 0h2m3 0h3m1 0h1m2 0h2m1 0h2m-37 1h6m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h3m2 0h2m3 0h4m1 0h2m-38 1h4m1 0h3m2 0h1m1 0h2m1 0h4m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m3 0h1m1 0h3m-40 1h1m1 0h1m4 0h1m2 0h1m1 0h2m1 0h1m1 0h2m8 0h1m2 0h1m1 0h1m1 0h4m1 0h2m-35 1h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h3m1 0h2m1 0h1m3 0h1m-38 1h1m1 0h1m1 0h2m2 0h3m3 0h2m5 0h3m2 0h2m2 0h3m1 0h1m1 0h2m-36 1h2m1 0h2m2 0h1m2 0h3m1 0h3m3 0h6m1 0h5m1 0h1m1 0h3m-38 1h4m3 0h1m3 0h1m1 0h2m2 0h2m2 0h1m4 0h5m1 0h3m1 0h3m-41 1h3m1 0h3m2 0h1m2 0h3m3 0h1m1 0h1m1 0h1m4 0h3m2 0h1m3 0h2m-38 1h1m2 0h1m1 0h1m2 0h2m1 0h3m12 0h1m1 0h3m2 0h2m1 0h2m1 0h2m-40 1h2m3 0h1m1 0h1m3 0h5m1 0h1m1 0h4m4 0h1m6 0h1m2 0h2m-35 1h1m1 0h3m2 0h4m3 0h3m1 0h1m1 0h2m1 0h13m-39 1h1m2 0h4m5 0h3m1 0h1m2 0h1m5 0h1m2 0h1m2 0h4m1 0h1m-38 1h1m6 0h2m2 0h1m1 0h3m1 0h7m1 0h2m4 0h1m2 0h1m1 0h1m1 0h2m-40 1h2m3 0h1m3 0h1m1 0h4m1 0h3m2 0h1m2 0h3m1 0h1m3 0h1m4 0h1m-35 1h2m1 0h4m1 0h1m1 0h2m1 0h4m1 0h2m2 0h1m1 0h2m1 0h1m1 0h5m1 0h2m-41 1h1m1 0h1m3 0h3m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m3 0h4m2 0h1m2 0h1m-36 1h1m2 0h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m7 0h3m2 0h3m1 0h1m-40 1h1m3 0h3m2 0h1m1 0h1m1 0h5m4 0h2m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m-41 1h4m1 0h1m2 0h2m3 0h1m3 0h1m2 0h1m3 0h1m1 0h5m2 0h1m1 0h2m2 0h2m-41 1h1m1 0h1m2 0h3m2 0h2m1 0h3m1 0h1m1 0h1m1 0h2m6 0h1m3 0h6m-39 1h1m3 0h1m2 0h1m3 0h2m3 0h1m2 0h4m1 0h1m1 0h1m1 0h1m4 0h5m1 0h2m-41 1h1m1 0h3m1 0h2m4 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m2 0h1m2 0h5m1 0h2m-32 1h2m1 0h1m1 0h1m1 0h1m1 0h10m5 0h1m3 0h3m1 0h1m-41 1h7m2 0h1m1 0h1m1 0h5m3 0h1m2 0h4m2 0h3m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h2m2 0h1m5 0h2m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m6 0h1m2 0h1m1 0h3m1 0h1m1 0h7m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m-38 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h3m3 0h2m4 0h12m-39 1h1m5 0h1m3 0h2m1 0h1m5 0h3m5 0h2m2 0h3m2 0h1m2 0h1m-40 1h7m1 0h1m4 0h1m2 0h5m1 0h1m1 0h2m3 0h1m1 0h1m3 0h4\"/></svg>"};
+
+  var params = new URLSearchParams(window.location.search);
+  var lang = (params.get("lang") || "").toLowerCase();
+  if (!T[lang]) {
+    var nav = ((navigator.language || "de").slice(0, 2)).toLowerCase();
+    lang = T[nav] ? nav : "de";
+  }
+  var t = T[lang];
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+  document.title = t.title + " · The Meat Company Berlin";
+
+  function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+  set("t-title", t.title);
+  set("t-lead", t.lead);
+  set("cta", t.btn);
+  set("t-note", t.note);
+  set("t-s1", t.s1);
+  set("t-s2", t.s2);
+  set("t-s3", t.s3);
+  set("t-qr", t.qr);
+  set("f-privacy", t.privacy);
+  set("f-imprint", t.imprint);
+
+  document.getElementById("cta").href = LINK + "?lang=" + lang;
+
+  // QR codes are pre-generated (no external service, no data leaves the page)
+  document.getElementById("qr").innerHTML = QR[lang];
+
+  var links = document.querySelectorAll("#langs a");
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute("data-l") === lang) links[i].setAttribute("aria-current", "true");
+  }
+})();
+</script>
+</body>
+</html>
