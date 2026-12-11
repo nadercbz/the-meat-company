@@ -81,6 +81,7 @@
     <a href="#story" data-i18n="nav.story">Story</a>
     <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
     <a href="#besuch" data-i18n="nav.visit">Besuch</a>
+    <a href="/reservation" data-reserve-link data-i18n="nav.reserve">Reservieren</a>
     <a class="nav-soon" href="#charlottenburg"><span class="soon-dot" aria-hidden="true"></span><span data-i18n="nav.soon">Coming Soon</span></a>
   </nav>
   <div class="nav-right">
@@ -124,6 +125,7 @@
     <a class="mmenu-soon" href="#charlottenburg"><span class="mono">07</span><span data-i18n="nav.soon">Coming Soon</span><span class="soon-dot" aria-hidden="true"></span></a>
   </nav>
   <div class="mmenu-foot">
+    <a class="btn btn--copper" href="/reservation" data-reserve-link><span class="btn-label" data-i18n="nav.reserve">Reservieren</span></a>
     <a class="btn btn--copper" href="https://wolt.com/en/deu/berlin/restaurant/the-meat-company-ber" target="_blank" rel="noopener">Wolt ↗</a>
     <a class="btn btn--ghost" href="https://www.ubereats.com/de-en/store/the-meat-companys/bbltFes5UFKcEIkeWC5Nww" target="_blank" rel="noopener">Uber Eats ↗</a>
     <a class="btn btn--ghost" href="https://www.lieferando.de/speisekarte/the-meat-company-mitte" target="_blank" rel="noopener">Lieferando ↗</a>
@@ -157,6 +159,7 @@
         <p class="hero-lede" data-i18n="hero.lede">Smoked Brisket, 14 Tage gepökeltes Pastrami, Smash Burger auf Brioche und Sandwiches auf japanischem Shokupan. Slow cooked BBQ, frisch vom Grill. Deluxe Fastfood mitten in Berlin-Mitte.</p>
         <div class="hero-ctas">
           <a class="btn btn--copper" href="#karte" data-magnetic><span class="btn-label" data-i18n="hero.cta1">Speisekarte</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="/reservation" data-reserve-link data-magnetic><span class="btn-label" data-i18n="hero.cta3">Reservieren</span></a>
           <a class="btn btn--ghost" href="https://wolt.com/en/deu/berlin/restaurant/the-meat-company-ber" target="_blank" rel="noopener" data-magnetic><span class="btn-label" data-i18n="hero.cta2">Liefern lassen</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -619,6 +622,9 @@
           <p class="status status--lg mono" data-status><span class="status-dot"></span><span class="status-text">Öffnungszeiten</span></p>
         </div>
       </div>
+      <div class="visit-actions">
+        <a class="btn btn--copper" href="/reservation" data-reserve-link data-magnetic><span class="btn-label" data-i18n="visit.reserve">Reservieren</span></a>
+      </div>
       <div class="visit-order">
         <a class="order-card" href="https://wolt.com/en/deu/berlin/restaurant/the-meat-company-ber" target="_blank" rel="noopener" data-cursor="Wolt">
           <span class="mono" data-i18n="visit.delivery">Lieferung</span><strong lang="en">Wolt</strong><span class="order-arrow" aria-hidden="true">↗</span>
@@ -728,5 +734,13 @@
 <script src="js/social-data.js"></script>
 <script src="js/news-data.js"></script>
 <script src="js/main.js?v=20261109"></script>
+<script>
+  (function () {
+    var lang = document.documentElement.lang || "de";
+    document.querySelectorAll("[data-reserve-link]").forEach(function (a) {
+      a.setAttribute("href", "/reservation?lang=" + encodeURIComponent(lang));
+    });
+  })();
+</script>
 </body>
 </html>
